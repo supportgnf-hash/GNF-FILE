@@ -2,7 +2,7 @@ import Link from "next/link"
 import { AuthForm } from "@/components/gnf/auth-form"
 import { siteConfig } from "@/lib/site-config"
 
-export function LoginExperience({ redirectTo = "/dashboard" }: { redirectTo?: string }) {
+export function LoginExperience({ redirectTo = "/dashboard", emailConfirmed = false }: { redirectTo?: string; emailConfirmed?: boolean }) {
   return (
     <main className="gnf-login-page">
       <header className="gnf-register-header">
@@ -31,6 +31,7 @@ export function LoginExperience({ redirectTo = "/dashboard" }: { redirectTo?: st
             <h2 id="gnf-login-title">Sign in to your account</h2>
             <p>Use your member email and password to continue.</p>
           </div>
+          {emailConfirmed && <p className="gnf-form-notice" role="status">Email confirmed. Please sign in to continue.</p>}
           <AuthForm mode="login" redirectTo={redirectTo} />
           <p className="gnf-auth-switch"><Link href="/forgot-password">Forgot your password?</Link></p>
           <p className="gnf-login-security-note">Your account details remain protected.</p>

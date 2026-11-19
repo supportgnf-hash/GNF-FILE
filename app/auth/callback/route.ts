@@ -7,6 +7,7 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get('code')
   const requestedNext = searchParams.get('next') ?? '/dashboard'
   const next = requestedNext.startsWith('/') && !requestedNext.startsWith('//') && !requestedNext.includes('\\') ? requestedNext : '/dashboard'
+  const returnToLogin = next === '/login?confirmed=1'
 
   if (code) {
     const supabase = await createClient()
@@ -21,6 +22,10 @@ export async function GET(request: NextRequest) {
         if (referrer && referrer.user_id !== data.user.id) {
           await adminClient.from("gnf_referrals").upsert({ referrer_id: referrer.user_id, referred_id: data.user.id, referral_code: referralCode, status: "Pending" }, { onConflict: "referred_id", ignoreDuplicates: true })
         }
+      }
+      if (returnToLogin) {
+        const { error: signOutError } = await supabase.auth.signOut()
+        if (signOutError) return NextResponse.redirect(`${origin}/auth/error`)
       }
       return NextResponse.redirect(`${origin}${next}`)
     }

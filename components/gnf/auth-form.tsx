@@ -39,11 +39,16 @@ export function AuthForm({ mode, tiers = [], countries = [], agreements = [], in
 
     try {
       if (isRegister) {
+        const confirmationCallback = new URL("/auth/callback", window.location.origin)
+        confirmationCallback.searchParams.set("next", "/login?confirmed=1")
+        const emailRedirectTo = process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL
+          ? process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL
+          : confirmationCallback.toString()
         const { data, error: authError } = await supabase.auth.signUp({
           email,
           password,
           options: {
-            emailRedirectTo: process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ?? `${window.location.origin}/auth/callback?next=/dashboard`,
+            emailRedirectTo,
             data: {
               full_name: String(form.get("full_name") || "").trim(),
               phone: String(form.get("phone") || "").trim(),
