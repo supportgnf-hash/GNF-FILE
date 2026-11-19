@@ -109,18 +109,23 @@
 @media(max-width:520px){.gnf-register-page{padding:14px 16px 14px}.gnf-register-header{min-height:51px}.gnf-register-brand img{width:37px;height:37px}.gnf-register-header>p{font-size:10px}.gnf-register-header>p a{margin-left:3px}.gnf-register-shell{padding:22px 0;gap:14px}.gnf-register-story{min-height:270px;padding:21px}.gnf-register-orbit{top:12px;right:16px;width:112px;opacity:.8}.gnf-register-orbit span{font-size:24px}.gnf-register-story h1{font-size:39px;margin:10px 0}.gnf-register-story-copy p{max-width:310px;font-size:11px}.gnf-register-principles{gap:8px 13px;margin-top:17px;padding-top:13px;font-size:9px}.gnf-register-panel{padding:22px 18px}.gnf-register-panel-heading{margin-bottom:18px}.gnf-register-page .gnf-register-footer{gap:8px;align-items:flex-start;flex-direction:column}}
 @media(min-width:411px){.gnf-register-page .gnf-form-row{grid-template-columns:1fr 1fr}}@media(max-width:410px){.gnf-register-page .gnf-form-row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.gnf-register-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-.gnf-auth-password{display:flex;flex-direction:column;gap:6px;color:#41535a;font-size:11px;font-weight:700}
-.gnf-password-field{display:flex;align-items:stretch;gap:8px}
+.gnf-auth-password{display:flex;flex-direction:column;gap:6px;color:#173e54;font-size:11px;font-weight:700}
+.gnf-password-field{display:flex;align-items:stretch;gap:8px;padding:0 7px 0 11px;border:1px solid #c5a569;border-radius:5px;background:linear-gradient(110deg,#fffdf8,#f8f5eb);transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.gnf-password-field:focus-within{border-color:#173e54;background:#fff;box-shadow:0 0 0 3px rgba(197,165,105,.22)}
 .gnf-password-field input{min-width:0;flex:1}
-.gnf-password-toggle{border:1px solid #dce3e0;border-radius:5px;background:#f7f8f6;padding:0 12px;color:#30474f;font-size:11px;font-weight:700;cursor:pointer}
-.gnf-password-toggle:hover{background:#edf1ed}
+.gnf-password-field input:focus-visible{outline:none}
+.gnf-password-toggle{border:1px solid #d7c69b;border-radius:5px;background:#f3ecd9;padding:0 12px;color:#173e54;font-size:11px;font-weight:700;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+.gnf-password-toggle:hover{border-color:#b38b45;background:#eadcb9}
 .gnf-auth-support{display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px;padding-top:12px;border-top:1px solid #e7ebe7;color:#748183;font-size:10px}
 .gnf-auth-support span{width:100%;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .gnf-auth-support a,.gnf-form-error a{color:#173e54;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .gnf-auth-form .gnf-form-error{line-height:1.65}
 .gnf-register-page .gnf-auth-password{color:#c9d4d1;font-size:10px}
+.gnf-register-page .gnf-password-field{border-color:rgba(201,165,91,.72);border-radius:5px;background:rgba(17,40,49,.78);box-shadow:inset 0 1px 3px rgba(255,255,255,.06)}
+.gnf-register-page .gnf-password-field:focus-within{border-color:#e8d49c;background:rgba(17,40,49,.92);box-shadow:0 0 0 3px rgba(201,165,91,.2)}
 .gnf-register-page .gnf-password-field input{border:1px solid #a5bab433;border-width:0 0 1px;border-radius:0;padding:9px 2px;background:transparent;color:#f5f8f6;font-size:12px}
-.gnf-register-page .gnf-password-toggle{border:1px solid #a5bab433;border-radius:4px;background:#102021;color:#c9d4d1}
+.gnf-register-page .gnf-password-toggle{border:1px solid rgba(201,165,91,.48);border-radius:4px;background:rgba(14,35,43,.88);color:#f2dfb2}
+.gnf-register-page .gnf-password-toggle:hover{border-color:#e8d49c;background:rgba(34,64,68,.96)}
 .gnf-register-page .gnf-auth-support{border-color:#a5bab426;color:#9eaeaa}
 .gnf-register-page .gnf-auth-support a,.gnf-register-page .gnf-form-error a{color:#7fe2d1}
 .gnf-register-page .gnf-form-error strong{display:block;margin-bottom:3px}
@@ -207,10 +212,12 @@
 .gnf-login-page .gnf-login-input-wrap{display:flex;min-height:44px;align-items:center;gap:10px;padding:0 12px;border:1px solid #dce2de;border-radius:5px;background:#fbfcfa;color:#738387;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .gnf-login-page .gnf-login-input-wrap>svg,.gnf-login-page .gnf-password-field>svg{width:16px;height:16px;flex:0 0 auto;color:#738387}
 .gnf-login-page .gnf-login-input-wrap input{min-height:42px;border:0;padding:8px 0;background:transparent;box-shadow:none}
-.gnf-login-page .gnf-password-field{min-height:44px;align-items:center;gap:8px;padding:0 10px;border:1px solid #dce2de;border-radius:5px;background:#fbfcfa;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.gnf-login-page .gnf-password-field{min-height:44px;align-items:center;gap:8px;padding:0 7px 0 11px;border:1px solid #c5a569;border-radius:5px;background:linear-gradient(110deg,#fffdf8,#f8f5eb);box-shadow:inset 0 1px 2px rgba(197,165,105,.08);backdrop-filter:none;-webkit-backdrop-filter:none;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.gnf-login-page .gnf-password-field:focus-within{border-color:#173e54;background:#fff;box-shadow:0 0 0 3px rgba(197,165,105,.22)}
 .gnf-login-page .gnf-password-field input{min-height:42px;border:0;border-radius:0;padding:8px 2px;background:transparent;box-shadow:none}
-.gnf-login-page .gnf-password-toggle{min-height:34px;border:1px solid #dce3e0;border-radius:5px;background:#f7f8f6;color:#30474f}
-.gnf-login-page .gnf-password-toggle:hover{background:#edf1ed}
+.gnf-login-page .gnf-password-field input:focus-visible{outline:none}
+.gnf-login-page .gnf-password-toggle{min-height:34px;border:1px solid #d7c69b;border-radius:5px;background:#f3ecd9;color:#173e54}
+.gnf-login-page .gnf-password-toggle:hover{border-color:#b38b45;background:#eadcb9}
 .gnf-login-page .gnf-auth-form>.button{align-self:stretch;width:100%;min-height:46px;margin-top:3px;border:1px solid #17394c;border-radius:5px;background:#17394c;box-shadow:none;color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;transform:none}
 .gnf-login-page .gnf-auth-form>.button:hover:not(:disabled){background:#244e62;box-shadow:none;transform:none}
 .gnf-login-page .gnf-auth-switch{display:block;margin:0;color:#687a7d;font-size:11px}
