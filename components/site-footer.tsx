@@ -1,0 +1,7 @@
+import Link from "next/link"
+import { ArrowUpRight, Mail } from "lucide-react"
+import { siteConfig } from "@/lib/site-config"
+
+export function SiteFooter() {
+ return <footer className="site-footer"><div className="wrap footer-main"><div className="footer-brand"><Link href="/" className="brand"><img src={siteConfig.logoUrl} alt=""/><span><strong>GLOBAL NET FUND</strong><small>SAVING GROUP</small></span></Link><p>{siteConfig.tagline}</p></div><div className="footer-column"><h3>Explore</h3>{siteConfig.navigation.slice(0,4).map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div className="footer-column"><h3>Member resources</h3>{siteConfig.footerLinks.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div className="footer-contact"><span className="eyebrow">NEED A HAND?</span><h3>We&apos;re here to help.</h3><p>Questions about membership or your cycle? Reach out to our support team.</p><a href={`mailto:${siteConfig.contactEmail}`} className="footer-email"><Mail size={16}/>{siteConfig.contactEmail}<ArrowUpRight size={14}/></a></div></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} GLOBAL NET FUND. All rights reserved.</span><div><Link href="/guidelines">Group guidelines</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div><span className="footer-tag">GNF — Save Together. Build Together. Grow Together.</span></div></footer>
+}
