@@ -34,7 +34,7 @@ export function MemberFinancePreviews({ activeSection, profile, emailVerified, m
         <article><span>Loan balance</span><strong>Not tracked</strong></article>
       </div>
       <div className="gnf-feature-progress"><div><span>Referral progress</span><strong>{referralProgress}%</strong></div><progress value={referralProgress} max={100} aria-label={`${referralProgress}% of the 5 referral target recorded`} /></div>
-      <div className="gnf-feature-callout" role="note"><strong>Applications are disabled.</strong><p>The connected database has no loan, repayment, identity-verification, or trust-score records. No eligibility decision or loan balance can be calculated until those modules are set up.</p></div>
+      <div className="gnf-feature-callout" role="note"><strong>Applications are disabled.</strong><p>The database tables are installed, but application, repayment, verification-review, and trust-score workflows are not wired into this preview. No eligibility decision or loan balance is calculated.</p></div>
       <ul className="gnf-feature-checklist">
         <li><span>Email confirmation</span><strong>{emailVerified ? "Confirmed" : "Not confirmed"}</strong></li>
         <li><span>90 active membership days</span><strong>{membershipDays == null ? "Not recorded" : membershipDays >= 90 ? "Met" : `${90 - membershipDays} days remaining`}</strong></li>
@@ -49,13 +49,13 @@ export function MemberFinancePreviews({ activeSection, profile, emailVerified, m
       <div className="gnf-section-heading"><div><span className="eyebrow">SAVINGS &amp; INVESTMENTS</span><h2 id="member-savings-title">Build toward your goals</h2><p>Only verified wallet deposit records are available in the current setup; they are not a spendable wallet or savings balance.</p></div><span className="gnf-status-pill">Preview only</span></div>
       <div className="gnf-stat-grid">
         <article><span>Verified deposits on record</span><strong>{walletDeposits.length ? `${verifiedDeposits[0]?.currency_code || ""} ${verifiedDepositTotal.toFixed(2)}`.trim() : "No records"}</strong><small>{verifiedDeposits.length} administrator-verified deposit{verifiedDeposits.length === 1 ? "" : "s"}</small></article>
-        <article><span>Savings accounts</span><strong>Not available</strong><small>Savings ledger is not enabled.</small></article>
+        <article><span>Savings accounts</span><strong>Not available</strong><small>No savings accounts are recorded; member funding actions are not wired.</small></article>
         <article><span>Investment plans</span><strong>Not configured</strong><small>No plans or return terms are published.</small></article>
       </div>
       <div className="gnf-feature-card-grid">
-        <article className="gnf-feature-card"><span className="eyebrow">SAVINGS GOALS</span><h3>Scheduled saving</h3><p>Daily, weekly, monthly, fixed, and emergency plans will appear after the savings ledger is enabled.</p><button className="button button-outline" type="button" disabled>Create a savings goal</button></article>
+        <article className="gnf-feature-card"><span className="eyebrow">SAVINGS GOALS</span><h3>Scheduled saving</h3><p>Daily, weekly, monthly, fixed, and emergency plans will appear when savings account workflows are connected.</p><button className="button button-outline" type="button" disabled>Create a savings goal</button></article>
         <article className="gnf-feature-card"><span className="eyebrow">INVESTMENTS</span><h3>Published plans</h3><p>Investment amounts, maturity dates, and returns require administrator-approved plan terms.</p><button className="button button-outline" type="button" disabled>Browse investment plans</button></article>
-        <article className="gnf-feature-card"><span className="eyebrow">WITHDRAWALS</span><h3>Request a withdrawal</h3><p>Withdrawal requests stay unavailable until wallet accounting and approval records are enabled.</p><button className="button button-outline" type="button" disabled>Request withdrawal</button></article>
+        <article className="gnf-feature-card"><span className="eyebrow">WITHDRAWALS</span><h3>Request a withdrawal</h3><p>The wallet ledger and withdrawal queue are installed, but member requests and payout actions remain disabled in this preview.</p><button className="button button-outline" type="button" disabled>Request withdrawal</button></article>
       </div>
       <p className="gnf-disclaimer">No savings returns, investment earnings, or wallet balance are simulated.</p>
     </section>
@@ -87,11 +87,11 @@ export function MemberFinancePreviews({ activeSection, profile, emailVerified, m
 
 export function AdminFinanceReadiness() {
   return <section className="gnf-portal-section" aria-labelledby="admin-finance-readiness-title">
-    <div className="gnf-section-heading"><div><span className="eyebrow">FINANCE MODULES</span><h2 id="admin-finance-readiness-title">Setup status</h2><p>These controls are intentionally inactive because database changes and new integrations were declined.</p></div><span className="gnf-status-pill">Preview only</span></div>
+    <div className="gnf-section-heading"><div><span className="eyebrow">FINANCE MODULES</span><h2 id="admin-finance-readiness-title">Setup status</h2><p>The database foundation is installed; transaction workflows and provider connections remain inactive in this preview.</p></div><span className="gnf-status-pill">Preview only</span></div>
     <div className="gnf-feature-card-grid">
       <article className="gnf-feature-card"><span className="eyebrow">CARD FUNDING</span><h3>Manual methods only</h3><p>Card entry and saved cards are unavailable; no card details are collected.</p><button className="button button-outline" type="button" disabled>Card provider not connected</button></article>
       <article className="gnf-feature-card"><span className="eyebrow">CRYPTO</span><h3>Manual verification</h3><p>The existing Ethereum address is shown to members. Deposits are not automatically confirmed or credited.</p><button className="button button-outline" type="button" disabled>Chain monitoring not configured</button></article>
-      <article className="gnf-feature-card"><span className="eyebrow">LOANS &amp; SAVINGS</span><h3>Not enabled</h3><p>Applications, repayment schedules, investment plans, and withdrawal requests require new persistent tables.</p><button className="button button-outline" type="button" disabled>Finance schema unavailable</button></article>
+      <article className="gnf-feature-card"><span className="eyebrow">LOANS &amp; SAVINGS</span><h3>Workflows inactive</h3><p>Tables are installed, but eligibility checks, applications, repayment schedules, investment plans, and member actions are not connected.</p><button className="button button-outline" type="button" disabled>Workflow unavailable</button></article>
       <article className="gnf-feature-card"><span className="eyebrow">IDENTITY REVIEW</span><h3>Document intake off</h3><p>The existing headshot upload remains available. ID/selfie review and 90-day file cleanup are not configured.</p><button className="button button-outline" type="button" disabled>Verification workflow unavailable</button></article>
     </div>
   </section>
