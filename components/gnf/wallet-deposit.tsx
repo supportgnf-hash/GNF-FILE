@@ -67,9 +67,13 @@ export function WalletDeposit({ countryCode, currencyCode, paymentMethods, depos
   }
 
   return <section id="wallet" className="gnf-portal-section">
-    <div className="gnf-section-heading"><div><span className="eyebrow">MEMBER WALLET</span><h2>Wallet deposits</h2></div><span className="gnf-status-pill">{pendingCount} pending</span></div>
-    <div className="gnf-stat-grid"><article><span>Verified balance</span><strong>{currencyCode} {verifiedBalance.toFixed(2)}</strong><small>Only administrator-verified deposits are included.</small></article><article><span>Awaiting review</span><strong>{deposits.filter((deposit) => deposit.status === "PENDING VERIFICATION").reduce((sum, deposit) => sum + Number(deposit.amount), 0).toFixed(2)} {currencyCode}</strong><small>{pendingCount} deposit{pendingCount === 1 ? "" : "s"} awaiting review</small></article></div>
+    <div className="gnf-section-heading"><div><span className="eyebrow">MEMBER WALLET</span><h2>Wallet Center</h2></div><span className="gnf-status-pill">{pendingCount} pending</span></div>
+    <div className="gnf-stat-grid"><article><span>Verified deposit total</span><strong>{currencyCode} {verifiedBalance.toFixed(2)}</strong><small>This is a verified deposit total, not a spendable balance; outgoing transactions are not tracked yet.</small></article><article><span>Awaiting review</span><strong>{deposits.filter((deposit) => deposit.status === "PENDING VERIFICATION").reduce((sum, deposit) => sum + Number(deposit.amount), 0).toFixed(2)} {currencyCode}</strong><small>{pendingCount} deposit{pendingCount === 1 ? "" : "s"} awaiting review</small></article></div>
     <p className="gnf-disclaimer">Send funds only using the instructions shown for your country and currency. Your submission records a payment for review; it does not move funds automatically.</p>
+    <div className="gnf-feature-card-grid" aria-label="Wallet capabilities">
+      <article className="gnf-feature-card"><span className="eyebrow">CARD FUNDING</span><h3>Provider not connected</h3><p>No card numbers or security codes are collected in this app. Card funding and saved cards remain off until a tokenizing provider is connected.</p><button className="button button-outline" type="button" disabled>Card funding unavailable</button></article>
+      <article className="gnf-feature-card"><span className="eyebrow">WITHDRAWALS</span><h3>Not available</h3><p>Withdrawals require a wallet ledger and administrator approval workflow that are not enabled in this preview.</p><button className="button button-outline" type="button" disabled>Request withdrawal</button></article>
+    </div>
     <section className="gnf-crypto-options" aria-labelledby="gnf-crypto-heading">
       <div><span className="eyebrow">CRYPTO DEPOSIT</span><h3 id="gnf-crypto-heading">Ethereum network</h3><p>Both options use the Ethereum network and the same receiving address.</p></div>
       <div className="gnf-crypto-grid">
@@ -79,7 +83,7 @@ export function WalletDeposit({ countryCode, currencyCode, paymentMethods, depos
           <button className="button button-outline" type="button" onClick={() => copyReceivingAddress(asset)}>{copiedAsset === asset ? "Copied" : `Copy ${asset} address`}</button>
         </article>)}
       </div>
-      <p className="gnf-crypto-warning">Address provided by you; verify it independently before sending. Send only USDC on Ethereum (ERC-20) or ETH on Ethereum. Transfers on other networks may be unrecoverable. Deposits are not credited until an administrator verifies them.</p>
+      <p className="gnf-crypto-warning">Address provided by you; verify it independently before sending. Send only USDC on Ethereum (ERC-20) or ETH on Ethereum. Transfers on other networks may be unrecoverable. Deposits stay pending until an administrator verifies them; automated blockchain confirmations are not configured.</p>
       <p className="gnf-copy-status" role="status" aria-live="polite">{copyMessage}</p>
     </section>
     {availableMethods.length ? <form className="gnf-data-form" onSubmit={submit}>
