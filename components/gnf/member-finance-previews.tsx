@@ -4,10 +4,12 @@ type Profile = {
   created_at: string
   phone: string | null
   avatar_url: string | null
+  currency_code: string
 }
 
 type Referral = { status: string }
 type WalletDeposit = { amount: number; currency_code: string; status: string }
+type LoanProgramSettings = { program_active: boolean; maximum_loan_amount: number | null; annual_interest_rate: number | null; minimum_repayment_periods: number | null; maximum_repayment_periods: number | null; terms_version: string | null }
 
 type Props = {
   activeSection: string
@@ -16,25 +18,27 @@ type Props = {
   membershipDays: number | null
   referrals: Referral[]
   walletDeposits: WalletDeposit[]
+  loanProgramSettings: LoanProgramSettings | null
 }
 
-export function MemberFinancePreviews({ activeSection, profile, emailVerified, membershipDays, referrals, walletDeposits }: Props) {
+export function MemberFinancePreviews({ activeSection, profile, emailVerified, membershipDays, referrals, walletDeposits, loanProgramSettings }: Props) {
   const qualifiedReferrals = referrals.filter((referral) => referral.status === "Qualified").length
   const verifiedDeposits = walletDeposits.filter((deposit) => deposit.status === "VERIFIED")
   const verifiedDepositTotal = verifiedDeposits.reduce((total, deposit) => total + Number(deposit.amount), 0)
   const referralProgress = Math.min(100, Math.round((qualifiedReferrals / 5) * 100))
+  const loanProgramPublished = loanProgramSettings?.program_active === true
 
   return <>
     <section className="gnf-portal-section" hidden={activeSection !== "loans"} aria-labelledby="member-loans-title">
-      <div className="gnf-section-heading"><div><span className="eyebrow">MEMBER LOAN PROGRAM</span><h2 id="member-loans-title">Loan eligibility</h2><p>Eligibility rules are shown for planning. Applications and balances are not active in this preview-only setup.</p></div><span className="gnf-status-pill">Unavailable</span></div>
+      <div className="gnf-section-heading"><div className="gnf-loan-program-brand"><img src="/gnf-growth-emblem.png" alt="Global Net Fund growth emblem" /><div><span className="eyebrow">MEMBER LOAN PROGRAM</span><h2 id="member-loans-title">Loan eligibility</h2><p>Eligibility rules are shown for planning. Applications and balances are not active in this preview-only setup until terms are published and secured workflows are enabled.</p></div></div><span className="gnf-status-pill">{loanProgramPublished ? "Published" : "Not published"}</span></div>
       <div className="gnf-stat-grid">
         <article><span>Membership age</span><strong>{membershipDays == null ? "Not recorded" : `${membershipDays} days`}</strong></article>
         <article><span>Qualified referral records</span><strong>{qualifiedReferrals} / 5</strong></article>
         <article><span>Email verification</span><strong>{emailVerified ? "Confirmed" : "Pending"}</strong></article>
-        <article><span>Loan balance</span><strong>Not tracked</strong></article>
+        <article><span>Available loan limit</span><strong>{loanProgramPublished && loanProgramSettings?.maximum_loan_amount ? `${profile?.currency_code || ""} ${Number(loanProgramSettings.maximum_loan_amount).toFixed(2)}`.trim() : "Unavailable"}</strong></article>
       </div>
       <div className="gnf-feature-progress"><div><span>Referral progress</span><strong>{referralProgress}%</strong></div><progress value={referralProgress} max={100} aria-label={`${referralProgress}% of the 5 referral target recorded`} /></div>
-      <div className="gnf-feature-callout" role="note"><strong>Applications are disabled.</strong><p>The database tables are installed, but application, repayment, verification-review, and trust-score workflows are not wired into this preview. No eligibility decision or loan balance is calculated.</p></div>
+      <div className="gnf-feature-callout" role="note"><strong>{loanProgramPublished ? "Program published; applications still disabled." : "Program not published."}</strong><p>{loanProgramPublished ? "This program has no loan metrics yet. Applications, repayment, verification-review, and trust-score workflows are not wired into this preview." : "This program has no metrics available because it has not been published. A published program will still require the server-side eligibility and application workflow before members can apply."}</p></div>
       <ul className="gnf-feature-checklist">
         <li><span>Email confirmation</span><strong>{emailVerified ? "Confirmed" : "Not confirmed"}</strong></li>
         <li><span>90 active membership days</span><strong>{membershipDays == null ? "Not recorded" : membershipDays >= 90 ? "Met" : `${90 - membershipDays} days remaining`}</strong></li>
