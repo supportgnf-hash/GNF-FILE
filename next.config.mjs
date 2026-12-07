@@ -17,11 +17,4 @@ const nextConfig = {
   },
 }
 
-// In the Base44 sandbox preview the app is served through a proxied origin, so
-// Next's dev server must allow that origin for HMR and dev assets. No effect
-// when the preview flag is unset.
-if (process.env.BASE44_PREVIEW_MODE === '1' && process.env.BASE44_PUBLIC_HOST_SUFFIX) {
-  nextConfig.allowedDevOrigins = ['3000-' + process.env.BASE44_PUBLIC_HOST_SUFFIX]
-}
-
 export default nextConfig
